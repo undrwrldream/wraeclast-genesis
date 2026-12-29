@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wraeclast Genesis</title>
+<meta name="description" content="A fan reading of the four Precursor Edicts in Path of Exile 2 and who keeps each one. Campaign and endgame spoilers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one column, the four Edicts stacked in order with an arrow between each, same stone world as the chessboard page. */
+:root{
+  --stone-900:#141a19; --stone-800:#1e2726; --stone-600:#3b4a47; --stone-300:#b9c2b8; --stone-100:#ecebe2;
+  --rust:#d9783a; --moss:#7f9a5b; --gold:#c9a45c;
+  --display:"Marcellus", "Palatino Linotype", Georgia, serif;
+  --body:"Mulish", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stone-900);color:var(--stone-100);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:600px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--stone-300);max-width:60ch}
+header p.sub{font-family:var(--display);font-size:1.2rem;color:var(--stone-100);margin:0 0 8px}
+header .spoiler{display:inline-block;margin-bottom:10px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--stone-900);background:var(--rust);padding:2px 8px;border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.85rem;color:var(--stone-300)}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:3px;border:2px solid var(--stone-600);display:inline-block;flex:none}
+.sw.ours{border-style:dashed;border-color:var(--gold)}
+</style>
+<header>
+  <span class="spoiler">Campaign and endgame spoilers</span>
+  <h1>Wraeclast Genesis</h1>
+  <p class="sub">The four Edicts, and who keeps them</p>
+  <p>The Precursors of Path of Exile 2 left four Edicts. Each one is an order, with an instrument that carries it out and a keeper in front of it. Read in order, each Edict repairs the damage done by the one before.</p>
+</header>
+<div class="legend">
+  <span><i class="sw"></i> Shown in the game</span>
+  <span><i class="sw ours"></i> Our reading</span>
+</div>
+
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:600 .95rem var(--body);color:var(--stone-100);background:var(--stone-800);border:1px solid var(--stone-600);border-radius:4px;padding:9px 14px;cursor:pointer}
+.controls button:hover{border-color:var(--stone-300)}
+.controls button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.controls button.primary{background:var(--rust);border-color:var(--rust);color:var(--stone-900)}
+.controls button:disabled{opacity:.45;cursor:default}
+.status{margin-left:auto;font-size:.9rem;color:var(--stone-300);font-variant-numeric:tabular-nums}
+</style>
+<section class="controls" aria-label="Reveal the Edicts one at a time">
+  <button type="button" id="one" class="primary">One at a time</button>
+  <button type="button" id="next" disabled>Next</button>
+  <button type="button" id="all" disabled>Show all</button>
+  <span class="status" id="status" aria-live="polite">All four shown</span>
+</section>
+
+<style>
+.chain{display:flex;flex-direction:column}
+.edict{border:2px solid var(--rust);border-radius:6px;background:var(--stone-800);padding:14px 14px 16px;display:grid;grid-template-columns:2.4rem 1fr;column-gap:12px;transition:opacity .5s}
+.edict .num{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--rust);text-align:center}
+.edict .kick{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.edict h2{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 8px}
+.edict dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.edict dt{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.edict dd{margin:0}
+.keeper{grid-column:1 / -1;margin-top:12px;border:2px solid var(--stone-600);border-radius:5px;padding:10px 12px}
+.keeper.ours{border-style:dashed;border-color:var(--gold)}
+.keeper .lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.keeper .who{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2;margin:2px 0 4px}
+.keeper p{margin:0;color:var(--stone-300);font-size:.95rem}
+.arrow{display:flex;align-items:center;gap:12px;padding:8px 0 8px 10px;transition:opacity .5s}
+.arrow svg{flex:none}
+.arrow p{margin:0;font-size:.92rem;font-style:italic;color:var(--stone-300)}
+.hidden{opacity:0;pointer-events:none}
+</style>
+<section class="chain" id="chain">
+
+  <article class="edict" data-s="1">
+    <div class="num">1</div>
+    <div>
+      <span class="kick">First Edict</span>
+      <h2>Divinity</h2>
+      <dl>
+        <dt>Does</dt><dd>Brings the power of gods into the world.</dd>
+        <dt>Instrument</dt><dd>The Origin Tower, with its reactor and core.</dd>
+      </dl>
+    </div>
+    <div class="keeper"><span class="lab">Keeper</span><span class="who">The Arbiter of Divinity</span><p>Posted in the tower. He guards the source.</p></div>
+  </article>
+
+  <div class="arrow" data-s="2">
+    <svg width="24" height="36" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v26M4 21l8 12 8-12" fill="none" stroke="#d9783a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>Mortals become gods through the faith of crowds, and the gods become the problem.</p>
+  </div>
+
+  <article class="edict" data-s="2">
+    <div class="num">2</div>
+    <div>
+      <span class="kick">Second Edict</span>
+      <h2>Corruption</h2>
+      <dl>
+        <dt>Does</dt><dd>Puts the gods to sleep.</dd>
+        <dt>Instrument</dt><dd>The Seed, made from the flesh of the Precursors' leader, grown into the Beast.</dd>
+      </dl>
+    </div>
+    <div class="keeper ours"><span class="lab">Keeper, our reading</span><span class="who">Sin, with Innocence</span><p>Her two sons. Sin judged the gods, raised the Beast, then carried what was left of the Seed by hand. He reads Precursor writing that Doryani has never seen, and he calls it &ldquo;our burden&rdquo;, not &ldquo;my burden&rdquo;. You find him tied to a tree because Geonor had to go through him to take the Seed, the way you go through an Arbiter to reach an Edict.</p></div>
+  </article>
+
+  <div class="arrow" data-s="3">
+    <svg width="24" height="36" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v26M4 21l8 12 8-12" fill="none" stroke="#d9783a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>The Beast spreads Corruption everywhere, and the cure becomes worse than the gods.</p>
+  </div>
+
+  <article class="edict" data-s="3">
+    <div class="num">3</div>
+    <div>
+      <span class="kick">Third Edict</span>
+      <h2>The Weapon</h2>
+      <dl>
+        <dt>Does</dt><dd>Cleanses Corruption and destroys the Beast.</dd>
+        <dt>Instrument</dt><dd>The Weapon, broken into pieces. Most were scattered across the islands.</dd>
+      </dl>
+    </div>
+    <div class="keeper ours"><span class="lab">Keeper, our reading</span><span class="who">Doryani</span><p>A piece of the Weapon hung around his neck in the past, and he did not know what it was. Without the trip through time, the Weapon could never be reforged: someone hid that piece in another age, on a man who would not ask questions. Sin keeps repeating that Doryani &ldquo;has a plan for every contingency&rdquo;. The Edicts are the Precursors' contingencies.</p></div>
+  </article>
+
+  <div class="arrow" data-s="4">
+    <svg width="24" height="36" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 2v26M4 21l8 12 8-12" fill="none" stroke="#d9783a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p>If nothing has worked.</p>
+  </div>
+
+  <article class="edict" data-s="4">
+    <div class="num">4</div>
+    <div>
+      <span class="kick">Fourth Edict</span>
+      <h2>The Flame</h2>
+      <dl>
+        <dt>Does</dt><dd>Burns everything, so that humanity starts again.</dd>
+        <dt>Instrument</dt><dd>The Burning Monolith.</dd>
+      </dl>
+    </div>
+    <div class="keeper"><span class="lab">Keeper</span><span class="who">The Arbiter of Ash</span><p>&ldquo;You are too late. The Fourth Edict already burns for your world.&rdquo;</p></div>
+  </article>
+
+</section>
+
+<style>
+.sec{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.2;margin:8px 0 0;text-wrap:balance}
+.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.lead{margin:0}
+.lead b{color:#fff}
+.more{display:flex;flex-direction:column;gap:12px;transition:opacity .5s}
+</style>
+<section class="more" data-s="5">
+  <h2 class="sec">Where are the second and the third?</h2>
+  <p class="lead">Only the first and the fourth have a tower and an Arbiter. After the Arbiter of Divinity, Doryani wonders where the second and the third are. <b>Our reading: one is lying in the same room, and the other is the man asking the question.</b></p>
+
+  <h2 class="sec">Three different locks</h2>
+  <ul class="plain">
+    <li>A tower with an Arbiter, which you take by force.</li>
+    <li>A Seed carried by a keeper in hiding, which can be stolen, and was.</li>
+    <li>A piece hidden in another age, on a man who does not know what he carries.</li>
+  </ul>
+
+  <h2 class="sec">The mother at the heart of it</h2>
+  <p class="lead">The Seed is made of the flesh of the Precursors' leader, the mother of Sin and Innocence. That makes her the mother of Corruption too, and the game shows her from the first second to the last.</p>
+  <ul class="plain">
+    <li>The creature that hides behind the game's logo, the one shaped like a Roman numeral II with an eye, is the Seed.</li>
+    <li>The Seed is the core of the Beast. In the last fight it sits on the Beast's chest, and it is what you are really striking.</li>
+    <li>She was split in two. Her flesh became the Seed, the poison. Her remains lie in the sarcophagus, the protection. Each son keeps one half: Sin the Seed, Innocence the sarcophagus. She is called the Mother of Two.</li>
+  </ul>
+  <p class="lead">Her tomb lay in the Azmeri Ranges, which gives the Second Edict its own kind of hiding place: neither a tower nor another age, but a people. The Azmeri forbid virtue gems and banish those who use them, as they did the Huntress, and she is the one who recognises the Hooded One on sight as an ancient Azmeri. They behave like keepers who have forgotten what they keep.</p>
+
+  <h2 class="sec">Why the fortress is laid out this way</h2>
+  <p class="lead">You have to beat the Arbiter of Ash before you can reach the Origin Tower. There is no point repairing the source while the order to burn everything is still armed behind you. And beating him overturns his verdict: he says humanity has failed, and you prove it has not.</p>
+
+  <h2 class="sec">Why &ldquo;Genesis&rdquo;</h2>
+  <p class="lead">Read together, the Edicts are a creation story. The same makers bring divinity into the world, then its opposite, then the weapon against that, then the fire that ends it all. Each act is made to correct the one before, like a creator who regrets what he made. There may even be a first wish before the First Edict, the one that was regretted, which the game has not shown yet.</p>
+  <p class="lead">The parallel with the Bible runs from its first book to its last. In Genesis the creator makes the world step by step, comes to regret what he made, and sends the Flood. That is an early correction, like the Second Edict: it wipes out what had risen too high. The Fourth Edict belongs to the other end of the book. It is the Apocalypse, the world ended in fire so that a new one can begin: &ldquo;It must start again.&rdquo;</p>
+
+  <h2 class="sec">A plan built to repeat</h2>
+  <p class="lead">Seen this way, the four Edicts are a loop more than a chain. The world is kept alive until humanity can deal with the gods on its own. If it fails, the Fourth Edict wipes the board and the attempt begins again, as many times as it takes.</p>
+  <ul class="plain">
+    <li>The Arbiter of Ash does not say the world is over. He says humanity has failed and must start again, and that the fire &ldquo;already burns&rdquo;. The restart is under way when you arrive.</li>
+    <li>Beating him is the test. Only someone strong enough to stop the restart has earned the way to the Origin Tower, where the source itself can be closed.</li>
+    <li>The way there also runs through Doryani, who had to be fetched from the past. The plan only opens for a humanity able to do that.</li>
+  </ul>
+  <p class="lead">If this is right, the game you play is the attempt that finally works, and a world that passes the test no longer needs Edicts. It is a brilliant plan and a ruthless one: every failed attempt costs a whole humanity. Nothing in the game shows an earlier cycle.</p>
+</section>
+
+<style>
+footer{color:var(--stone-300);font-size:.9rem;border-top:1px solid var(--stone-600);padding-top:14px}
+footer p{margin:0 0 6px;max-width:65ch}
+footer a{color:var(--rust)}
+</style>
+<footer>
+  <p>This is an interpretation. Nothing in the game confirms it, and the quotes are from memory.</p>
+  <p>See also: <a href="fools-mate/">The Fool's Mate of Oriath</a>, the hidden chessboard that sums up Oriana's plan.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var parts = document.querySelectorAll('[data-s]');
+  var btnOne = document.getElementById('one');
+  var btnNext = document.getElementById('next');
+  var btnAll = document.getElementById('all');
+  var statusEl = document.getElementById('status');
+  var LAST = 5;
+  var step = LAST;          // everything is visible until the reader asks for the step-by-step view
+  var labels = {1: 'Edict 1 of 4', 2: 'Edict 2 of 4', 3: 'Edict 3 of 4', 4: 'Edict 4 of 4', 5: 'All four shown'};
+
+  function render(){
+    for (var i = 0; i < parts.length; i++) {
+      var n = +parts[i].getAttribute('data-s');
+      parts[i].classList.toggle('hidden', n > step);
+      if (n > step) parts[i].setAttribute('aria-hidden', 'true'); else parts[i].removeAttribute('aria-hidden');
+    }
+    statusEl.textContent = labels[step];
+    btnNext.disabled = step >= LAST;
+    btnAll.disabled = step >= LAST;
+  }
+  function reveal(n){
+    step = n; render();
+    var el = document.querySelector('.edict[data-s="' + Math.min(n, 4) + '"]');
+    if (el && n > 1) el.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+  btnOne.addEventListener('click', function(){ step = 1; render(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  btnNext.addEventListener('click', function(){ if (step < LAST) reveal(step + 1); });
+  btnAll.addEventListener('click', function(){ step = LAST; render(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight') { if (!btnNext.disabled) btnNext.click(); } });
+  render();
+})();
+</script>
+</body>
+</html>

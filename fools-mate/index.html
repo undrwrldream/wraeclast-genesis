@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fool's Mate of Oriath</title>
+<meta name="description" content="A fan reading of the Unfinished Match chessboard in Act 5 of Path of Exile 2 as a Fool's Mate between Innocence and Oriana. Campaign spoilers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one column, the board first, the four numbered moves under it. Single dark world: an overgrown stone garden. */
+:root{
+  --stone-900:#141a19; --stone-800:#1e2726; --stone-600:#3b4a47; --stone-300:#b9c2b8; --stone-100:#ecebe2;
+  --rust:#d9783a; --moss:#7f9a5b; --sq-light:#c9cdbf; --sq-dark:#59675f;
+  --display:"Marcellus", "Palatino Linotype", Georgia, serif;
+  --body:"Mulish", "Segoe UI", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stone-900);color:var(--stone-100);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:600px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,6vw,2.2rem);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--stone-300);max-width:60ch}
+header .spoiler{display:inline-block;margin-bottom:10px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--stone-900);background:var(--rust);padding:2px 8px;border-radius:3px}
+</style>
+<header>
+  <span class="spoiler">Campaign spoilers</span>
+  <h1>The Fool's Mate of Oriath</h1>
+  <p>In Act 5 of Path of Exile 2, the Gardens of Cecilia hide an optional point of interest called the Unfinished Match: a stone chessboard overgrown with vines. Guides list it for its loot. The position of the pieces tells the story of how Oriana beat Innocence.</p>
+</header>
+
+<style>
+.shows{display:flex;flex-direction:column;gap:12px}
+.shows figure{margin:0}
+.shows img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid var(--stone-600)}
+.shows figcaption{font-size:.85rem;color:var(--stone-300);margin-top:6px}
+h2.sec{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.2;margin:8px 0 0;text-wrap:balance}
+.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.plain li{padding-left:2px}
+.lead{margin:0}
+</style>
+<section class="shows">
+  <h2 class="sec">What the board shows</h2>
+  <figure>
+    <img src="chessboard.jpg" width="1000" height="1144" alt="Photo of a screen showing an overgrown stone chessboard in Path of Exile 2. Most pieces still stand on their starting rows, and one tall piece stands alone at the edge of the board.">
+    <figcaption>The board in the garden. White at the top, Black at the bottom.</figcaption>
+  </figure>
+  <ul class="plain">
+    <li>Both armies are almost untouched.</li>
+    <li>One queen stands alone on the edge of the board, halfway up.</li>
+    <li>A few pawns have moved, on her side.</li>
+    <li>The queen came from the bottom. The king at the top is the one in trouble.</li>
+  </ul>
+  <p class="lead">That is the shape of the Fool's Mate, the shortest game in chess. White makes two bad pawn moves that open a diagonal to its own king. Black needs only one pawn move and one queen move to deliver mate. White loses with every piece still on the board.</p>
+  <h2 class="sec">The four moves, and what each one stands for</h2>
+</section>
+
+<style>
+.table{display:flex;flex-direction:column;gap:8px}
+.side{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;color:var(--stone-300)}
+.side b{font-family:var(--display);font-weight:400;font-size:1.05rem;color:var(--stone-100)}
+.board{position:relative;width:100%;aspect-ratio:1/1;container-type:inline-size;border:6px solid var(--stone-600);border-radius:4px;background:var(--sq-dark);overflow:hidden}
+.sq{position:absolute;width:12.5%;height:12.5%}
+.sq.l{background:var(--sq-light)}
+.sq.d{background:var(--sq-dark)}
+.sq.hit::after{content:"";position:absolute;inset:0;background:var(--rust);opacity:.55}
+.sq.king::after{content:"";position:absolute;inset:0;background:var(--rust);opacity:.85}
+.piece{position:absolute;width:12.5%;height:12.5%;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif;font-size:9.4cqw;line-height:1;transition:left .9s ease-in-out,top .9s ease-in-out;pointer-events:none}
+.piece.w{color:#f4f1e6;text-shadow:0 0 1px #000,0 1px 2px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
+.piece.b{color:#161a19;text-shadow:0 0 2px rgba(255,255,255,.45)}
+.badge{position:absolute;width:4.4cqw;height:4.4cqw;margin:.5cqw;border-radius:50%;background:var(--rust);color:var(--stone-900);font-weight:700;font-size:2.9cqw;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;pointer-events:none}
+.badge.on{opacity:1}
+.tag{position:absolute;width:25%;height:12.5%;display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;font-weight:700;font-size:3cqw;color:var(--stone-900);opacity:0;transition:opacity .4s;pointer-events:none}
+.tag span{background:var(--stone-100);padding:.3cqw 1.2cqw;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tag.on{opacity:1}
+</style>
+<section class="table" aria-label="Chessboard">
+  <div class="side"><b>Innocence</b><span>White, moves first</span></div>
+  <div class="board" id="board" role="img" aria-label="Chessboard showing the Fool's Mate. White is at the top, Black at the bottom."></div>
+  <div class="side"><b>Oriana</b><span>Black</span></div>
+</section>
+
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:600 .95rem var(--body);color:var(--stone-100);background:var(--stone-800);border:1px solid var(--stone-600);border-radius:4px;padding:9px 14px;cursor:pointer}
+.controls button:hover{border-color:var(--stone-300)}
+.controls button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.controls button.primary{background:var(--rust);border-color:var(--rust);color:var(--stone-900)}
+.controls button:disabled{opacity:.45;cursor:default}
+.status{margin-left:auto;font-size:.9rem;color:var(--stone-300);font-variant-numeric:tabular-nums}
+</style>
+<section class="controls" aria-label="Playback">
+  <button type="button" id="back">Back</button>
+  <button type="button" id="play" class="primary">Pause</button>
+  <button type="button" id="next">Next</button>
+  <button type="button" id="restart">Restart</button>
+  <span class="status" id="status" aria-live="polite">Starting position</span>
+</section>
+
+<style>
+.moves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.moves li{display:grid;grid-template-columns:2rem 1fr;gap:12px;padding:12px 14px;border-left:3px solid var(--stone-600);background:var(--stone-800);border-radius:0 4px 4px 0;transition:border-color .3s,opacity .3s}
+.moves li .n{font-family:var(--display);font-size:1.5rem;line-height:1.1;color:var(--stone-300)}
+.moves li h3{font:700 1rem var(--body);margin:0 0 2px}
+.moves li p{margin:0;color:var(--stone-300);font-size:.95rem}
+.moves li.now{border-left-color:var(--rust)}
+.moves li.now .n{color:var(--rust)}
+.moves li.later{opacity:.6}
+.notation{font-size:.8rem;color:var(--moss);font-weight:700;letter-spacing:.04em}
+</style>
+<ol class="moves" id="moves">
+  <li data-step="1"><span class="n">1</span><div>
+    <span class="notation">WHITE · PAWN TO F3</span>
+    <h3>White blunders: Innocence leaves Oriath</h3>
+    <p>After the first game, Innocence travels far to understand where he went wrong. His seat stays empty, and the Twilight Order takes the city in his absence.</p></div></li>
+  <li data-step="2"><span class="n">2</span><div>
+    <span class="notation">BLACK · PAWN TO E5</span>
+    <h3>One pawn, two squares: Geonor, then Jamanra</h3>
+    <p>First square: Geonor, who takes the Seed from the Hooded One at Ogham. Second square: Jamanra, who shelters the Beast in the desert while it grows. Both were promised power and were only her pawns. As Jamanra cuts the caravan in two to let her escape, he says &ldquo;Go, my queen.&rdquo;</p></div></li>
+  <li data-step="3"><span class="n">3</span><div>
+    <span class="notation">WHITE · PAWN TO G4</span>
+    <h3>White blunders again: the sarcophagus</h3>
+    <p>Innocence feels Corruption return and brings his mother's sarcophagus back to Oriath. It is the one thing that protects against the Beast, and he carries it straight into the city Oriana already holds.</p></div></li>
+  <li data-step="4"><span class="n">4</span><div>
+    <span class="notation">BLACK · QUEEN TO H4, CHECKMATE</span>
+    <h3>Checkmate: Oriana arrives with the Beast</h3>
+    <p>Innocence's power fades in the Beast's presence. Oriana stakes him to his own altar and takes the sarcophagus, which she needs to shield her son, the Saviour, from Corruption.</p></div></li>
+</ol>
+
+<style>
+footer{color:var(--stone-300);font-size:.9rem;border-top:1px solid var(--stone-600);padding-top:14px}
+footer p{margin:0 0 6px;max-width:65ch}
+footer a{color:var(--rust)}
+</style>
+<section class="shows">
+  <h2 class="sec">Why it fits</h2>
+  <ul class="plain">
+    <li>White moves first and loses by its own mistakes. Innocence is the white king in every sense.</li>
+    <li>Moves 1, 3 and 4 are what Innocence himself tells you in Act 5, a few zones away from the board.</li>
+    <li>Oriana has a personal reason to aim at this king: her husband, the Templar Bannon, gave his life so Innocence could return and defeat Kitava.</li>
+    <li>In a Fool's Mate the queen does not win by brilliance. She waits for two mistakes.</li>
+    <li>The Exile is not a piece on that board. The game is lost for everyone on it, and it takes someone from outside to flip the table.</li>
+    <li>A meaning carried by the position of the pieces cannot be datamined, which may be why nobody has mentioned it.</li>
+  </ul>
+  <h2 class="sec">Coincidences that point the same way</h2>
+  <ul class="plain">
+    <li>The pattern stops after Act 2. Acts 1 and 2 each end on a boss Oriana controls, and no later act does. Black plays a single pawn move, then only the queen moves.</li>
+    <li>The game names the board the Unfinished Match and calls it untouched for years. Oriana's plan took about twenty.</li>
+    <li>The board sits in the gardens beside the High Templar's estate, on the white king's own ground.</li>
+    <li>Once the point of interest is complete, the game says nature has forced a stalemate. Nobody wins: the Beast swallows the queen too.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Two mistakes by the king, one pawn, one queen. His whole army still stands around him, and none of it matters.</p>
+  <p>This is an interpretation, not something the game states. The animated board is drawn with White at the top, as the chessboard appears in the garden.</p>
+  <p>See also: <a href="../">Wraeclast Genesis</a>, a second reading about the four Edicts and who keeps them.</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var board = document.getElementById('board');
+  var G = '\uFE0E';
+  var GLYPH = {K:'\u265A'+G, Q:'\u265B'+G, R:'\u265C'+G, B:'\u265D'+G, N:'\u265E'+G, P:'\u265F'+G};
+  var files = 'abcdefgh';
+
+  // Squares. Column 0 is file a (left). Row 0 is rank 1 (top, White's side).
+  var squares = {};
+  for (var r = 0; r < 8; r++) for (var c = 0; c < 8; c++) {
+    var s = document.createElement('div');
+    s.className = 'sq ' + (((c + r) % 2 === 0) ? 'd' : 'l');
+    s.style.left = (c * 12.5) + '%';
+    s.style.top = (r * 12.5) + '%';
+    board.appendChild(s);
+    squares[c + ',' + r] = s;
+  }
+
+  // Pieces at the starting position.
+  var back = ['R','N','B','Q','K','B','N','R'];
+  var pieces = {};
+  function add(id, side, type, c, r){
+    var el = document.createElement('div');
+    el.className = 'piece ' + side;
+    el.textContent = GLYPH[type];
+    board.appendChild(el);
+    pieces[id] = {el: el, c: c, r: r, c0: c, r0: r};
+  }
+  for (var i = 0; i < 8; i++) {
+    add('w' + back[i] + files[i], 'w', back[i], i, 0);
+    add('wP' + files[i], 'w', 'P', i, 1);
+    add('bP' + files[i], 'b', 'P', i, 6);
+    add('b' + back[i] + files[i], 'b', back[i], i, 7);
+  }
+
+  function mark(cls, text, c, r){
+    var el = document.createElement('div');
+    el.className = cls;
+    if (cls === 'tag') { var sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp); }
+    else el.textContent = text;
+    el.style.left = (c * 12.5) + '%';
+    el.style.top = (r * 12.5) + '%';
+    board.appendChild(el);
+    return el;
+  }
+  // Move numbers on the destination squares.
+  var badges = {1: mark('badge', '1', 5, 2), 2: mark('badge', '2', 4, 4), 3: mark('badge', '3', 6, 3), 4: mark('badge', '4', 7, 3)};
+  // Names on the two squares the black pawn crosses (e6, then e5). The label sits in the two squares to its left.
+  var tags = {geonor: mark('tag', 'Geonor', 2, 5), jamanra: mark('tag', 'Jamanra', 2, 4)};
+
+  // Frames. Each frame applies one piece move on top of the previous frames.
+  var frames = [
+    {step: 0, hold: 1600, label: 'Starting position'},
+    {step: 1, hold: 4200, label: 'Move 1 of 4', move: ['wPf', 5, 2], badge: 1},
+    {step: 2, hold: 2400, label: 'Move 2 of 4', move: ['bPe', 4, 5], tags: ['geonor']},
+    {step: 2, hold: 4200, label: 'Move 2 of 4', move: ['bPe', 4, 4], tags: ['geonor', 'jamanra'], badge: 2},
+    {step: 3, hold: 4200, label: 'Move 3 of 4', move: ['wPg', 6, 3], badge: 3},
+    {step: 4, hold: 7000, label: 'Move 4 of 4, checkmate', move: ['bQd', 7, 3], badge: 4, mate: true}
+  ];
+  var MATE_LINE = ['6,2', '5,1'];   // g3, f2
+  var KING_SQ = '4,0';              // e1
+
+  var listItems = document.querySelectorAll('#moves li');
+  var statusEl = document.getElementById('status');
+  var btnPlay = document.getElementById('play');
+  var btnBack = document.getElementById('back');
+  var btnNext = document.getElementById('next');
+  var btnRestart = document.getElementById('restart');
+
+  var frame = 0, playing = true, timer = null;
+
+  function render(){
+    var id, p, k, i, f;
+    for (id in pieces) { pieces[id].c = pieces[id].c0; pieces[id].r = pieces[id].r0; }
+    var shownBadges = {}, shownTags = {}, mate = false;
+    for (i = 0; i <= frame; i++) {
+      f = frames[i];
+      if (f.move) { p = pieces[f.move[0]]; p.c = f.move[1]; p.r = f.move[2]; }
+      if (f.badge) shownBadges[f.badge] = true;
+      if (f.mate) mate = true;
+    }
+    (frames[frame].tags || (frame > 3 ? ['geonor', 'jamanra'] : [])).forEach(function(t){ shownTags[t] = true; });
+    for (id in pieces) { p = pieces[id]; p.el.style.left = (p.c * 12.5) + '%'; p.el.style.top = (p.r * 12.5) + '%'; }
+    for (k in badges) badges[k].classList.toggle('on', !!shownBadges[k]);
+    for (k in tags) tags[k].classList.toggle('on', !!shownTags[k]);
+    MATE_LINE.forEach(function(key){ squares[key].classList.toggle('hit', mate); });
+    squares[KING_SQ].classList.toggle('king', mate);
+    var step = frames[frame].step;
+    for (i = 0; i < listItems.length; i++) {
+      var n = +listItems[i].getAttribute('data-step');
+      listItems[i].classList.toggle('now', n === step);
+      listItems[i].classList.toggle('later', n > step);
+    }
+    statusEl.textContent = frames[frame].label;
+    btnBack.disabled = frame === 0;
+    btnNext.disabled = frame === frames.length - 1;
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+  }
+
+  function schedule(){
+    clearTimeout(timer);
+    if (!playing) return;
+    timer = setTimeout(function(){
+      frame = (frame + 1) % frames.length;
+      render();
+      schedule();
+    }, frames[frame].hold);
+  }
+  function stop(){ playing = false; clearTimeout(timer); }
+
+  btnPlay.addEventListener('click', function(){
+    playing = !playing;
+    if (playing && frame === frames.length - 1) frame = 0;
+    render(); schedule();
+  });
+  btnBack.addEventListener('click', function(){ stop(); if (frame > 0) frame--; render(); });
+  btnNext.addEventListener('click', function(){ stop(); if (frame < frames.length - 1) frame++; render(); });
+  btnRestart.addEventListener('click', function(){ frame = 0; playing = true; render(); schedule(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight') btnNext.click();
+    else if (e.key === 'ArrowLeft') btnBack.click();
+  });
+
+  render();
+  schedule();
+})();
+</script>
+</body>
+</html>
