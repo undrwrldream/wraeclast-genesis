@@ -81,11 +81,13 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:
 .tag{position:absolute;width:25%;white-space:nowrap;height:12.5%;display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;font-weight:700;font-size:3cqw;color:var(--stone-900);opacity:0;transition:opacity .4s;pointer-events:none}
 .tag span{background:var(--stone-100);padding:.3cqw 1.2cqw;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .tag.on{opacity:1}
+.cap{margin:4px 0 0;min-height:4.6em;padding:10px 12px;border-left:3px solid var(--rust);background:var(--stone-800);border-radius:0 4px 4px 0;font-size:.95rem;line-height:1.45}
 </style>
 <section class="table" aria-label="Chessboard">
   <div class="side"><b>Innocence</b><span>White, moves first</span></div>
   <div class="board" id="board" role="img" aria-label="Chessboard showing the Fool's Mate. White is at the top, Black at the bottom."></div>
   <div class="side"><b>Oriana</b><span>Black</span></div>
+  <p class="cap" id="cap">Innocence plays White. Oriana plays Black.</p>
 </section>
 
 <style>
@@ -215,16 +217,16 @@ footer a{color:var(--rust)}
   // Move numbers on the destination squares.
   var badges = {1: mark('badge', '1', 5, 2), 2: mark('badge', '2', 4, 4), 3: mark('badge', '3', 6, 3), 4: mark('badge', '4', 7, 3)};
   // Names on the two squares the black pawn crosses (e6, then e5). The label sits in the two squares to its left.
-  var tags = {geonor: mark('tag', 'Geonor', 2, 5), jamanra: mark('tag', 'Jamanra', 2, 4), leaves: mark('tag', 'Leaves Oriath', 3, 2), tomb: mark('tag', 'Brings the tomb', 4, 3)};
+  var tags = {geonor: mark('tag', 'Geonor', 2, 5), jamanra: mark('tag', 'Jamanra', 2, 4), leaves: mark('tag', 'Leaves Oriath', 3, 2), tomb: mark('tag', 'Brings the tomb', 4, 3), beast: mark('tag', 'With the Beast', 6, 4)};
 
   // Frames. Each frame applies one piece move on top of the previous frames.
   var frames = [
-    {step: 0, hold: 1600, label: 'Starting position'},
-    {step: 1, hold: 4200, label: 'Move 1 of 4', move: ['wPf', 5, 2], tags: ['leaves'], badge: 1},
-    {step: 2, hold: 2400, label: 'Move 2 of 4', move: ['bPe', 4, 5], tags: ['geonor']},
-    {step: 2, hold: 4200, label: 'Move 2 of 4', move: ['bPe', 4, 4], tags: ['geonor', 'jamanra'], badge: 2},
-    {step: 3, hold: 4200, label: 'Move 3 of 4', move: ['wPg', 6, 3], tags: ['tomb'], badge: 3},
-    {step: 4, hold: 7000, label: 'Move 4 of 4, checkmate', move: ['bQd', 7, 3], badge: 4, mate: true}
+    {step: 0, hold: 2400, label: 'Starting position', cap: 'Innocence plays White. Oriana plays Black.'},
+    {step: 1, hold: 5600, label: 'Move 1 of 4', move: ['wPf', 5, 2], tags: ['leaves'], badge: 1, cap: '1. Innocence leaves Oriath to understand his defeat. His city is left unguarded.'},
+    {step: 2, hold: 4600, label: 'Move 2 of 4', move: ['bPe', 4, 5], tags: ['geonor'], cap: '2. Oriana advances one pawn. First square: Geonor, who takes the Seed for her.'},
+    {step: 2, hold: 4600, label: 'Move 2 of 4', move: ['bPe', 4, 4], tags: ['geonor', 'jamanra'], badge: 2, cap: '2. Second square: Jamanra, who shelters the Beast in the desert while it grows.'},
+    {step: 3, hold: 5600, label: 'Move 3 of 4', move: ['wPg', 6, 3], tags: ['tomb'], badge: 3, cap: '3. Innocence brings his mother\'s tomb back to Oriath, into the city Oriana already holds.'},
+    {step: 4, hold: 9000, label: 'Move 4 of 4, checkmate', move: ['bQd', 7, 3], tags: ['beast'], badge: 4, mate: true, cap: '4. Checkmate. Oriana arrives with the Beast and takes him. He has nowhere to go: he is trapped in his own temple.'}
   ];
   var MATE_LINE = ['6,2', '5,1'];   // g3, f2
   var KING_SQ = '4,0';              // e1
@@ -261,6 +263,7 @@ footer a{color:var(--rust)}
       listItems[i].classList.toggle('later', n > step);
     }
     statusEl.textContent = frames[frame].label;
+    document.getElementById('cap').textContent = frames[frame].cap;
     btnBack.disabled = frame === 0;
     btnNext.disabled = frame === frames.length - 1;
     btnPlay.textContent = playing ? 'Pause' : 'Play';
