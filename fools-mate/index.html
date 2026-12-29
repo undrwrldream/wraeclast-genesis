@@ -78,7 +78,7 @@ h2.sec{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:
 .piece.b{color:#161a19;text-shadow:0 0 2px rgba(255,255,255,.45)}
 .badge{position:absolute;width:4.4cqw;height:4.4cqw;margin:.5cqw;border-radius:50%;background:var(--rust);color:var(--stone-900);font-weight:700;font-size:2.9cqw;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;pointer-events:none}
 .badge.on{opacity:1}
-.tag{position:absolute;width:25%;height:12.5%;display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;font-weight:700;font-size:3cqw;color:var(--stone-900);opacity:0;transition:opacity .4s;pointer-events:none}
+.tag{position:absolute;width:25%;white-space:nowrap;height:12.5%;display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;font-weight:700;font-size:3cqw;color:var(--stone-900);opacity:0;transition:opacity .4s;pointer-events:none}
 .tag span{background:var(--stone-100);padding:.3cqw 1.2cqw;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .tag.on{opacity:1}
 </style>
@@ -215,15 +215,15 @@ footer a{color:var(--rust)}
   // Move numbers on the destination squares.
   var badges = {1: mark('badge', '1', 5, 2), 2: mark('badge', '2', 4, 4), 3: mark('badge', '3', 6, 3), 4: mark('badge', '4', 7, 3)};
   // Names on the two squares the black pawn crosses (e6, then e5). The label sits in the two squares to its left.
-  var tags = {geonor: mark('tag', 'Geonor', 2, 5), jamanra: mark('tag', 'Jamanra', 2, 4)};
+  var tags = {geonor: mark('tag', 'Geonor', 2, 5), jamanra: mark('tag', 'Jamanra', 2, 4), leaves: mark('tag', 'Leaves Oriath', 3, 2), tomb: mark('tag', 'Brings the tomb', 4, 3)};
 
   // Frames. Each frame applies one piece move on top of the previous frames.
   var frames = [
     {step: 0, hold: 1600, label: 'Starting position'},
-    {step: 1, hold: 4200, label: 'Move 1 of 4', move: ['wPf', 5, 2], badge: 1},
+    {step: 1, hold: 4200, label: 'Move 1 of 4', move: ['wPf', 5, 2], tags: ['leaves'], badge: 1},
     {step: 2, hold: 2400, label: 'Move 2 of 4', move: ['bPe', 4, 5], tags: ['geonor']},
     {step: 2, hold: 4200, label: 'Move 2 of 4', move: ['bPe', 4, 4], tags: ['geonor', 'jamanra'], badge: 2},
-    {step: 3, hold: 4200, label: 'Move 3 of 4', move: ['wPg', 6, 3], badge: 3},
+    {step: 3, hold: 4200, label: 'Move 3 of 4', move: ['wPg', 6, 3], tags: ['tomb'], badge: 3},
     {step: 4, hold: 7000, label: 'Move 4 of 4, checkmate', move: ['bQd', 7, 3], badge: 4, mate: true}
   ];
   var MATE_LINE = ['6,2', '5,1'];   // g3, f2
@@ -247,8 +247,8 @@ footer a{color:var(--rust)}
       if (f.move) { p = pieces[f.move[0]]; p.c = f.move[1]; p.r = f.move[2]; }
       if (f.badge) shownBadges[f.badge] = true;
       if (f.mate) mate = true;
+      (f.tags || []).forEach(function(t){ shownTags[t] = true; });
     }
-    (frames[frame].tags || (frame > 3 ? ['geonor', 'jamanra'] : [])).forEach(function(t){ shownTags[t] = true; });
     for (id in pieces) { p = pieces[id]; p.el.style.left = (p.c * 12.5) + '%'; p.el.style.top = (p.r * 12.5) + '%'; }
     for (k in badges) badges[k].classList.toggle('on', !!shownBadges[k]);
     for (k in tags) tags[k].classList.toggle('on', !!shownTags[k]);
